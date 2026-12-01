@@ -4,6 +4,7 @@ import { clamp01 } from './helpers';
 import { PaperElement } from './Paper';
 import { BoxElement, ImageElement, RectElement, RuleElement } from './Shapes';
 import { TextElement } from './Text';
+import { VideoElement } from './Video';
 import { CALM, useTempo } from './tempo';
 
 /**
@@ -23,6 +24,7 @@ export const Element: React.FC<{ el: El; sf: number }> = ({ el, sf }) => {
     case 'box': return <BoxElement el={el} f={f} exit={exit} />;
     case 'image': return <ImageElement el={el} f={f} exit={exit} />;
     case 'paper': return <PaperElement el={el} f={f} sf={sf} exit={exit} />;
+    case 'video': return <VideoElement el={el} f={f} exit={exit} />;
     default: return <TextElement el={el} f={f} exit={exit} />;
   }
 };

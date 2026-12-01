@@ -48,6 +48,23 @@ render. The engine is the editorial-cover engine with the school's palette and t
 | 23.5–30 s | navy cover | «الأماكن محدودة» + gold «بمبلغ رمزي» · «سجل الآن» · «التسجيل حضوريًا أو عبر الهاتف» · phones · address · logo smooth rise + gentle zoom · slogan · 1.5 s hold |
 Transitions: `slideUp` (cover → page), `push` (page → page), `diagonal` (page → cover).
 
+## Clip-based reels (class footage)
+Example: `anber-2am-arabic/` (2AM Arabic, four whiteboard clips, ≈ 52 s).
+- Prepare each clip: `ffmpeg -i in.mp4 -an -vf "scale=720:1280:flags=lanczos,unsharp=5:5:0.6:5:5:0.0,eq=contrast=1.06:saturation=1.08" -c:v libx264 -crf 18 -r 30 public/clips/clipN.mp4`
+  (muted, upscaled from WhatsApp 362×640); read the frame counts with `ffprobe -count_frames`.
+- One cream page per clip, page length = clip length: kicker row (topic · level), huge caption,
+  crossing rule, then the clip as a printed card:
+  `{ kind:'video', src:'clips/clip1.mp4', at:0, x:(W-630)/2, y:372, w:630, h:1104, rot:±1.2, from:'right'|'left' }`
+  (always muted; `trimBefore` skips source frames). Captions = what is actually visible (e.g. the
+  lesson title written on the board); a long clip can swap its caption halfway with `out`.
+- Cover intro (level + subject), cover outro (registration, price if asked, both centres, logo, slogan).
+- No teacher names or schedule unless the client asks.
+
+## School system (read-only lookups)
+The Anber school-management MCP (`list_groups`, `list_teachers`, `list_centers`, …) gives real
+programs, prices and centres (centres: سيدي محمد بن علي and مديونة). Use it to check facts for
+a reel; never write to it from a video task.
+
 ## Sound effects (soft, no music)
 `scripts/make_sfx.py` synthesises the bank into `public/sfx/` (numpy, run with `python3 -I`):
 `swoosh` (page changes) · `swoosh_s` (opening snap) · `paper` (each exam sheet) · `marker` (gold bands,

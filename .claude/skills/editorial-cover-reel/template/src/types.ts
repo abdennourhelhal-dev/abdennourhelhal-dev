@@ -91,7 +91,19 @@ export type PaperEl = Base & {
   callout?: { x: number; y: number; w: number; h: number; at: number }; // fractions of the sheet
 };
 
-export type El = TextEl | RuleEl | RectEl | BoxEl | ImageEl | PaperEl;
+export type VideoEl = Base & {
+  kind: 'video';
+  src: string; // clip in /public (always rendered muted)
+  x: number; y: number; w: number; h: number; // card box (include the white border)
+  rot?: number; // resting rotation (deg)
+  from?: 'left' | 'right' | 'bottom';
+  border?: number; // white border px (default 10)
+  tag?: string; // chip on the card
+  tagSide?: 'left' | 'right';
+  trimBefore?: number; // source frames to skip
+};
+
+export type El = TextEl | RuleEl | RectEl | BoxEl | ImageEl | PaperEl | VideoEl;
 
 export type Transition = 'cut' | 'slideUp' | 'push' | 'diagonal';
 

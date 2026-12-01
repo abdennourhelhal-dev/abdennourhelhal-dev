@@ -73,6 +73,7 @@ something moves fast; its per-sample opacity is an accumulation weight, not a fa
 { kind: 'rect', x, y, w, h, at, from: 'right' }             // accent band, wipes in
 { kind: 'box', x, y, w, h, at, stroke: 'accent' }           // outline that draws
 { kind: 'image', src: 'logo.png', at, y, height, align }
+{ kind: 'video', src: 'clips/a.mp4', x, y, w, h, rot, from: 'left' }   // muted clip as a printed card
 { kind: 'paper', src: 'papers/bac.png', label, x, y, w, rot, from: 'right', tag: 'bac 2026\nmaths',
   tagSide: 'right', callout: { x: .05, y: .02, w: .9, h: .15, at } }   // real document sheet
 ```

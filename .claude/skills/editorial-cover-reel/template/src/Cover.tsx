@@ -4,6 +4,7 @@ import { Element, layerOf } from './motion/Element';
 import { Accum, clamp01, easeInOut, poly } from './motion/helpers';
 import { PaletteCtx } from './palette';
 import { TempoCtx } from './motion/tempo';
+import { SceneFromCtx } from './motion/scene';
 import { ELECTRIC, H, W } from './theme';
 import { config } from './cover.config';
 import type { Scene } from './types';
@@ -64,9 +65,11 @@ const SceneLayer: React.FC<{ scene: Scene; next?: Scene; sf: number }> = ({ scen
 
   const moving = (T > 0 && sf < T + 0.5) || (pushOut && sf >= scene.duration);
   return (
+    <SceneFromCtx.Provider value={scene.from}>
     <PaletteCtx.Provider value={pal}>
       <Accum f={sf} active={moving && kind !== 'diagonal'} samples={20} render={renderAt} />
     </PaletteCtx.Provider>
+    </SceneFromCtx.Provider>
   );
 };
 
