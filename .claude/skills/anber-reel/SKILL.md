@@ -60,6 +60,26 @@ Example: `anber-2am-arabic/` (2AM Arabic, four whiteboard clips, ≈ 52 s).
 - Cover intro (level + subject), cover outro (registration, price if asked, both centres, logo, slogan).
 - No teacher names or schedule unless the client asks.
 
+## Second style: whiteboard & markers (class showcases)
+Reference implementation: `anber-1am-english/` (1AM English class, ≈ 47 s); reusable copy in
+`whiteboard-template/` next to this file. Use it when the client wants "another style", a playful
+"motion graphics" look, or a class showcase.
+- Board `#F7F8F5` with an aluminium frame; markers blue `#1F4FBF`, red `#D7263D`, green `#12924F`,
+  black; navy/gold only on the school plate («ANBER SCHOOL · OF EXCELLENCE», like the classroom sign)
+  and the outro logo plate.
+- Fonts: **Baloo Bhaijaan 2** 800 (rounded, school-friendly Arabic), **Caveat** 700 (marker
+  handwriting for English), **Baloo 2** 800 (numbers), **Cinzel** 700 (plate).
+- Components (`src/board/`): `WriteOn` (text writes itself in reading direction with a marker pen on
+  the edge; decorations `underline`/`box`/`circle` (whole text or one LTR word)/`tick`), `Draw` +
+  `paths` (wobbly hand-drawn underline, ellipse, box, arrow, tick, star), `Pop` + `Bubble` + `Sticky`,
+  `Pinned` (photo or muted clip card that drops in, magnet pops on), `Eraser` (3-pass wipe between
+  scenes, 18 frames), `Plate` / `LogoPlate` (hanging sign that swings and settles).
+- Scenes are plain TSX in `src/scenes.tsx`, timed in frames; `Reel.tsx` chains them with `Sequence`
+  and plays SFX cues. Content comes from the real board (lesson titles, examples); English on screen
+  must be correct; keep text and cards above y 1536.
+- Playful SFX (`scripts/make_sfx.py`): `marker_xs/s/m/l` on every write-on/draw, `pop`, `magnet`,
+  `eraser`, plus `tap`, `swoosh_s`, `chime`. No music, clips muted.
+
 ## School system (read-only lookups)
 The Anber school-management MCP (`list_groups`, `list_teachers`, `list_centers`, …) gives real
 programs, prices and centres (centres: سيدي محمد بن علي and مديونة). Use it to check facts for
